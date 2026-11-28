@@ -8,6 +8,37 @@ server while it runs, and can load ordinary Bukkit, Spigot and Paper plugins in 
 > **Early version (0.1.0). Back up your worlds.** DEVYX has been tested with automated test plugins on one Windows PC.
 > It has **not** been tested with connected players or with third-party plugins.
 
+## Beta 0.2.0 (for testing only)
+
+[**Download 0.2.0-beta**](https://github.com/DEVDIH12/DEVYX/releases/tag/v0.2.0-beta). The main download is still the
+earlier release, 0.1.0.
+
+**New in the beta**
+
+| Feature | How it behaves |
+|---|---|
+| Create and unload worlds while running | From console commands and global tasks. A world unloads only when none of its chunks are loaded |
+| New teams and objectives on the main scoreboard | `dummy` objectives only |
+| More changes moved to the right thread | Health, damage, potion effects, game mode, food, experience, flight, removing entities and more |
+| `unsafe-reads` setting, **off** by default | Plugins may read blocks in loaded chunks and a few player values from the wrong thread |
+| Small processors (4 threads or fewer) | A new server starts with view distance 6 and simulation distance 4 |
+
+**What can happen with a beta**
+
+- The server can **crash or freeze**.
+- Worlds can be **damaged**, and blocks, items, entities or scoreboard data can be **lost**. World unloading is the
+  newest and riskiest part.
+- With `unsafe-reads` on, a plugin can read **old or half-changed data** and then do the wrong thing.
+- Moved changes happen a moment later, so some plugins behave differently.
+- It has **not been tested with connected players or with third-party plugins**.
+
+**Tested** on one Windows PC with 63 unit tests and automated test plugins, including creating and unloading worlds, the main
+scoreboard changed by four threads at once, a restart, and all thread profiles.
+
+**Test it on a copy of your server.** To go back to 0.1.0, stop the server and restore your backup.
+
+Players gathered in one place still share one thread; the beta does not change that.
+
 ## Contents
 
 - [Download and start](#download-and-start)
@@ -133,7 +164,7 @@ Compatibility mode provides:
 | Uses the Purpur API | Part of it works; Purpur gameplay features and events do not |
 | Several plugins running at once | Their events, commands and tasks run one at a time for safety |
 
-Still **not** working:
+Still **not** working in 0.1.0 (the [beta](#beta-020-for-testing-only) changes some of this):
 
 - Reading blocks, and most player or entity changes, from the wrong thread
 - Creating a world after the server has started, and unloading worlds
@@ -184,6 +215,7 @@ Created on the first start. Restart after editing.
 | `plugins.compatibility-mode` | `all` | `all`, `listed` or `off` |
 | `plugins.allow` | `[]` | plugin names for `listed` |
 | `plugins.serialize` | `true` | run compatibility plugins one at a time |
+| `plugins.unsafe-reads` | `false` | beta only: allow some reads from the wrong thread |
 | `updates.check` | `true` | check GitHub for a new release at startup |
 
 ### First-start values
