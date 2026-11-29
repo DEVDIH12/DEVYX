@@ -8,6 +8,8 @@ compatibility mode.
 
 ### [⬇ Download the latest version](https://github.com/DEVDIH12/DEVYX/releases/latest)
 
+Looking for Minecraft 1.21.11? Use [DEVYX for 1.21.11](https://github.com/DEVDIH12/DEVYX-1.21.11).
+
 > **DEVYX is young software. Back up your worlds and try it on a copy first.** Not every plugin will work.
 
 ## Contents
